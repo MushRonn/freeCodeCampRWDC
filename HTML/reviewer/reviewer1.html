@@ -4,69 +4,6 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Reviewer 1 | Semantic HTML</title>
-    <style>
-      :root {
-        color-scheme: light;
-        --ink: #193332;
-        --muted: #536967;
-        --paper: #f4f7f2;
-        --card: #ffffff;
-        --accent: #147d70;
-        --line: #d9e5de;
-      }
-
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        background: var(--paper);
-        color: var(--ink);
-        font: 16px/1.65 system-ui, sans-serif;
-      }
-      header {
-        padding: 3rem max(1.25rem, calc((100% - 900px) / 2));
-        background: #193332;
-        color: white;
-      }
-      header p { max-width: 65ch; color: #d6e8df; }
-      nav ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: .5rem 1.25rem;
-        margin: 1.5rem 0 0;
-        padding: 0;
-        list-style: none;
-      }
-      nav a { color: #b8f0d8; }
-      main { width: min(900px, calc(100% - 2rem)); margin: 2rem auto 4rem; }
-      section {
-        margin: 1.25rem 0;
-        padding: clamp(1.2rem, 4vw, 2rem);
-        border: 1px solid var(--line);
-        border-radius: 16px;
-        background: var(--card);
-        box-shadow: 0 8px 24px #1933320b;
-      }
-      h1, h2, h3 { line-height: 1.2; }
-      h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); }
-      h2 { margin-top: 0; color: var(--accent); }
-      h3 { margin-bottom: .4rem; }
-      code, pre { font-family: ui-monospace, Consolas, monospace; }
-      code { color: #075b50; }
-      pre {
-        overflow-x: auto;
-        padding: 1rem;
-        border-radius: 10px;
-        background: #eef5f0;
-        color: #193332;
-        white-space: pre-wrap;
-      }
-      .note { padding: .8rem 1rem; border-left: 4px solid var(--accent); background: #eff8f3; }
-      dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
-      dt { font-weight: 700; }
-      dd { margin: 0; }
-      footer { padding: 1.5rem; text-align: center; color: var(--muted); }
-      @media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .7rem; } }
-    </style>
   </head>
   <body>
     <header>
@@ -175,6 +112,11 @@
           <li>Are quotations, contact information, dates, and code marked with their suitable elements?</li>
           <li>Do internal links point to an existing matching <code>id</code>?</li>
         </ol>
+      </section>
+    </main>
+      <section id="score">
+        <h2>My Quiz Score</h2>
+        <p><code>100% (20 out of 20)</code></p>
       </section>
     </main>
     <footer>
