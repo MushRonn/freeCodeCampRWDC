@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reviewer 1 | Semantic HTML</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #193332;
+        --muted: #536967;
+        --paper: #f4f7f2;
+        --card: #ffffff;
+        --accent: #147d70;
+        --line: #d9e5de;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: var(--paper);
+        color: var(--ink);
+        font: 16px/1.65 system-ui, sans-serif;
+      }
+      header {
+        padding: 3rem max(1.25rem, calc((100% - 900px) / 2));
+        background: #193332;
+        color: white;
+      }
+      header p { max-width: 65ch; color: #d6e8df; }
+      nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1.25rem;
+        margin: 1.5rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      nav a { color: #b8f0d8; }
+      main { width: min(900px, calc(100% - 2rem)); margin: 2rem auto 4rem; }
+      section {
+        margin: 1.25rem 0;
+        padding: clamp(1.2rem, 4vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--card);
+        box-shadow: 0 8px 24px #1933320b;
+      }
+      h1, h2, h3 { line-height: 1.2; }
+      h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); }
+      h2 { margin-top: 0; color: var(--accent); }
+      h3 { margin-bottom: .4rem; }
+      code, pre { font-family: ui-monospace, Consolas, monospace; }
+      code { color: #075b50; }
+      pre {
+        overflow-x: auto;
+        padding: 1rem;
+        border-radius: 10px;
+        background: #eef5f0;
+        color: #193332;
+        white-space: pre-wrap;
+      }
+      .note { padding: .8rem 1rem; border-left: 4px solid var(--accent); background: #eff8f3; }
+      dl { display: grid; grid-template-columns: max-content 1fr; gap: .4rem 1rem; }
+      dt { font-weight: 700; }
+      dd { margin: 0; }
+      footer { padding: 1.5rem; text-align: center; color: var(--muted); }
+      @media (max-width: 520px) { dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: .7rem; } }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Semantic HTML</h1>
+      <p>A quick reviewer on choosing meaningful HTML elements, keeping a clear document outline, and making content accessible.</p>
+      <nav aria-label="Reviewer topics">
+        <ul>
+          <li><a href="#structure">Structure</a></li>
+          <li><a href="#text">Text meaning</a></li>
+          <li><a href="#references">References and links</a></li>
+          <li><a href="#quick-check">Quick check</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="structure">
+        <h2>1. Structure and heading hierarchy</h2>
+        <p><strong>Semantic HTML</strong> uses elements that describe the meaning and role of their content. <strong>Presentational HTML</strong> describes appearance; older elements such as <code>&lt;center&gt;</code>, <code>&lt;big&gt;</code>, and <code>&lt;font&gt;</code> are deprecated. Use CSS for presentation.</p>
+        <h3>Choose headings in logical order</h3>
+        <p><code>&lt;h1&gt;</code> is the top-level heading and <code>&lt;h6&gt;</code> is the lowest. Nest headings by topic level (for example, <code>h1</code>, then <code>h2</code>, then <code>h3</code>); avoid skipping levels because it makes the page outline harder to follow, especially with assistive technology.</p>
+        <pre><code>&lt;header&gt;
+  &lt;h1&gt;CatPhotoApp&lt;/h1&gt;
+  &lt;p&gt;Welcome to our cat gallery.&lt;/p&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;section&gt;
+    &lt;h2&gt;Cat Photos&lt;/h2&gt;
+    &lt;p&gt;Browse adorable cat pictures.&lt;/p&gt;
+  &lt;/section&gt;
+&lt;/main&gt;</code></pre>
+        <dl>
+          <dt><code>header</code></dt><dd>Introductory content for a page or section.</dd>
+          <dt><code>main</code></dt><dd>The page's primary content.</dd>
+          <dt><code>nav</code></dt><dd>A group of navigation links.</dd>
+          <dt><code>section</code></dt><dd>A themed group of related content, usually with a heading.</dd>
+          <dt><code>article</code></dt><dd>Self-contained content that can stand on its own, such as a post or news story.</dd>
+          <dt><code>figure</code></dt><dd>Illustrative content such as an image or diagram, often paired with a <code>figcaption</code>.</dd>
+        </dl>
+      </section>
+
+      <section id="text">
+        <h2>2. Elements that add meaning to text</h2>
+        <h3>Emphasis and importance</h3>
+        <p><code>em</code> marks stress emphasis; <code>strong</code> marks strong importance. Use <code>i</code> for an alternate voice, mood, technical term, or idiom, and <code>b</code> to draw attention without adding importance. If text only needs to look italic or bold, use CSS.</p>
+        <pre><code>&lt;p&gt;Never give up on &lt;em&gt;your&lt;/em&gt; dreams.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Warning:&lt;/strong&gt; Read the label first.&lt;/p&gt;
+&lt;p&gt;The phrase &lt;i lang="fr"&gt;je ne sais quoi&lt;/i&gt; is French.&lt;/p&gt;
+&lt;p&gt;Featured product: &lt;b&gt;SuperSound 3000&lt;/b&gt;.&lt;/p&gt;</code></pre>
+        <h3>Definitions, quotations, and annotations</h3>
+        <ul>
+          <li><code>dl</code>, <code>dt</code>, and <code>dd</code> create a description list of terms and their descriptions.</li>
+          <li><code>blockquote</code> marks a longer quotation; its optional <code>cite</code> attribute can provide the source URL. <code>cite</code> element marks the title of a cited work.</li>
+          <li><code>q</code> marks a short inline quotation.</li>
+          <li><code>abbr</code> marks an abbreviation; its <code>title</code> attribute can give the expanded wording.</li>
+          <li><code>u</code> marks text with a non-textual annotation, such as a spelling error.</li>
+          <li><code>s</code> marks content that is no longer accurate or relevant.</li>
+        </ul>
+        <pre><code>&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+&lt;/dl&gt;
+
+&lt;blockquote cite="https://example.com/book"&gt;
+  A quotation from another source.
+&lt;/blockquote&gt;
+&lt;p&gt;The title is &lt;cite&gt;A Book About Code&lt;/cite&gt;.&lt;/p&gt;
+&lt;p&gt;Use &lt;abbr title="HyperText Markup Language"&gt;HTML&lt;/abbr&gt;.&lt;/p&gt;</code></pre>
+      </section>
+
+      <section id="references">
+        <h2>3. Figures, dates, code, and links</h2>
+        <ul>
+          <li><code>address</code> represents contact information. Use <code>br</code> when a line break is part of the content, such as an address.</li>
+          <li><code>time</code> represents a date or time. Its <code>datetime</code> value provides a machine-readable form, often using ISO 8601.</li>
+          <li><code>sup</code> marks superscript (such as an exponent); <code>sub</code> marks subscript (such as in a chemical formula).</li>
+          <li><code>code</code> marks a code fragment; <code>pre</code> preserves whitespace and line breaks, often around a code block.</li>
+          <li><code>ruby</code>, <code>rt</code>, and <code>rp</code> provide pronunciation or annotation text, with fallback parentheses.</li>
+        </ul>
+        <pre><code>&lt;address&gt;123 Main Street&lt;br&gt;Springfield, IL 62701&lt;/address&gt;
+&lt;time datetime="2026-12-07"&gt;December 7, 2026&lt;/time&gt;
+2&lt;sup&gt;2&lt;/sup&gt; = 4; H&lt;sub&gt;2&lt;/sub&gt;O
+
+&lt;pre&gt;&lt;code&gt;body {
+  color: teal;
+}&lt;/code&gt;&lt;/pre&gt;</code></pre>
+        <h3>Useful link patterns</h3>
+        <pre><code>&lt;!-- Call a phone number --&gt;
+&lt;a href="tel:+11234567890"&gt;Call us&lt;/a&gt;
+
+&lt;!-- Compose an email --&gt;
+&lt;a href="mailto:example@email.com"&gt;Email us&lt;/a&gt;
+
+&lt;!-- Jump to an element whose id is about-section --&gt;
+&lt;a href="#about-section"&gt;Go to About&lt;/a&gt;
+&lt;section id="about-section"&gt;...&lt;/section&gt;</code></pre>
+        <p class="note">For an internal link to work, the fragment in <code>href="#some-id"</code> must match the destination element's <code>id="some-id"</code>.</p>
+      </section>
+
+      <section id="quick-check">
+        <h2>4. Quick check</h2>
+        <ol>
+          <li>Does each section use a heading at the right level?</li>
+          <li>Did you choose elements for meaning before adding visual styling?</li>
+          <li>Are quotations, contact information, dates, and code marked with their suitable elements?</li>
+          <li>Do internal links point to an existing matching <code>id</code>?</li>
+        </ol>
+      </section>
+    </main>
+    <footer>
+      <p>Semantic HTML Reviewer · Study notes and examples</p>
+    </footer>
+  </body>
+</html>
