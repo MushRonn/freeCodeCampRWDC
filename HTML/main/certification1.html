@@ -2,8 +2,48 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Survey Form</title>
+    <title>Community Garden Survey</title>
   </head>
+  <body>
+    <h1 id="title">Community Garden Survey</h1>
+    <p id="description">Tell us a little about yourself and help our garden grow.</p>
 
-  <body></body>
+    <form id="survey-form">
+      <label id="name-label" for="name">Your name</label>
+      <input id="name" type="text" placeholder="e.g., Jordan Lee" required />
+
+      <label id="email-label" for="email">Email address</label>
+      <input id="email" type="email" placeholder="e.g., jordan@example.com" required />
+
+      <label id="number-label" for="number">How many years have you gardened?</label>
+      <input id="number" type="number" min="0" max="100" placeholder="Enter a number from 0 to 100" />
+
+      <label for="dropdown">Which gardening experience describes you best?</label>
+      <select id="dropdown">
+        <option value="">Choose one</option>
+        <option value="beginner">Beginner</option>
+        <option value="experienced">Experienced gardener</option>
+        <option value="curious">Just curious</option>
+      </select>
+
+      <fieldset>
+        <legend>How often do you visit the garden?</legend>
+        <label><input type="radio" name="visits" value="weekly" /> Weekly</label>
+        <label><input type="radio" name="visits" value="monthly" /> Monthly</label>
+        <label><input type="radio" name="visits" value="rarely" /> Rarely</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>What would you like to grow? Select all that apply.</legend>
+        <label><input type="checkbox" name="plants" value="vegetables" /> Vegetables</label>
+        <label><input type="checkbox" name="plants" value="herbs" /> Herbs</label>
+        <label><input type="checkbox" name="plants" value="flowers" /> Flowers</label>
+      </fieldset>
+
+      <label for="comments">Any ideas or comments?</label>
+      <textarea id="comments" name="comments" rows="5" placeholder="Share your thoughts..."></textarea>
+
+      <button id="submit" type="submit">Submit Survey</button>
+    </form>
+  </body>
 </html>
