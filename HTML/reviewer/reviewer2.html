@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reviewer 2: HTML Forms, Tables, and Tools</title>
+  </head>
+  <body>
+    <header>
+      <h1>HTML Forms, Tables, and Tools</h1>
+      <p>A study reviewer for common form elements and attributes, table structure, and HTML development tools.</p>
+      <nav aria-label="Reviewer sections">
+        <ul>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#tools">HTML tools</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="forms">
+        <h2>1. HTML Forms</h2>
+        <p>The <code>form</code> element collects user input. Its <code>action</code> attribute gives the URL that receives submitted data, and its <code>method</code> attribute sets the HTTP method, commonly <code>GET</code> or <code>POST</code>.</p>
+        <pre><code>&lt;form action="/submit-feedback" method="POST"&gt;
+  &lt;!-- form controls go here --&gt;
+&lt;/form&gt;</code></pre>
+
+        <h3>Input elements and attributes</h3>
+        <p>An <code>input</code> creates a field for user data. Its <code>type</code> controls the kind of field, such as <code>text</code>, <code>email</code>, <code>number</code>, <code>radio</code>, or <code>checkbox</code>.</p>
+        <dl>
+          <dt><code>name</code></dt><dd>Identifies the submitted field; it is used as the key in form data. Radio buttons with the same name form a group where only one option can be selected.</dd>
+          <dt><code>value</code></dt><dd>Sets the value submitted for a control. For an input button, it can set the button's displayed text.</dd>
+          <dt><code>placeholder</code></dt><dd>Shows a hint in an input until the user enters a value.</dd>
+          <dt><code>size</code></dt><dd>Sets the approximate number of visible characters in a text input.</dd>
+          <dt><code>min</code> / <code>max</code></dt><dd>Set allowed lower and upper values, often for a number input.</dd>
+          <dt><code>minlength</code> / <code>maxlength</code></dt><dd>Set the minimum and maximum number of characters allowed.</dd>
+          <dt><code>required</code></dt><dd>Requires a value before the form can be submitted.</dd>
+          <dt><code>disabled</code></dt><dd>Makes a control unavailable; its value is not submitted.</dd>
+          <dt><code>readonly</code></dt><dd>Prevents editing while keeping the control available for focus and form submission.</dd>
+        </dl>
+        <pre><code>&lt;!-- Text input --&gt;
+&lt;input type="text" id="name" name="name"
+  placeholder="e.g. Alex Rivera" size="20"
+  minlength="2" maxlength="30" required&gt;
+
+&lt;!-- Number input --&gt;
+&lt;input type="number" id="quantity" name="quantity"
+  min="2" max="10"&gt;</code></pre>
+
+        <h3>Labels and accessible associations</h3>
+        <p>A <code>label</code> describes a form control. For an explicit association, set the label's <code>for</code> value to match the input's <code>id</code>. For an implicit association, place the input inside its label.</p>
+        <pre><code>&lt;!-- Explicit association --&gt;
+&lt;label for="email"&gt;Email address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;!-- Implicit association --&gt;
+&lt;label&gt;
+  Full name:
+  &lt;input type="text" name="full-name"&gt;
+&lt;/label&gt;</code></pre>
+
+        <h3>Buttons and grouped controls</h3>
+        <p>A <code>button</code> is clickable. Set its <code>type</code> to control its behavior: <code>submit</code> sends the form, <code>reset</code> restores its initial values, and <code>button</code> has no default form action.</p>
+        <pre><code>&lt;button type="button"&gt;Show Form&lt;/button&gt;
+&lt;button type="submit"&gt;Submit Form&lt;/button&gt;
+&lt;button type="reset"&gt;Reset Form&lt;/button&gt;</code></pre>
+        <p><code>fieldset</code> groups related controls; <code>legend</code> gives that group a caption. Radio buttons are used for one choice, while checkboxes allow multiple choices.</p>
+        <pre><code>&lt;fieldset&gt;
+  &lt;legend&gt;Was this your first stay?&lt;/legend&gt;
+  &lt;input type="radio" id="yes" name="first-stay" value="yes"&gt;
+  &lt;label for="yes"&gt;Yes&lt;/label&gt;
+  &lt;input type="radio" id="no" name="first-stay" value="no"&gt;
+  &lt;label for="no"&gt;No&lt;/label&gt;
+&lt;/fieldset&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;What mattered to you?&lt;/legend&gt;
+  &lt;input type="checkbox" id="location" name="reason" value="location"&gt;
+  &lt;label for="location"&gt;Location&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        <p><strong>Focus state:</strong> the state of a control when it is selected and ready for keyboard input or interaction.</p>
+      </section>
+
+      <section id="tables">
+        <h2>2. HTML Tables</h2>
+        <p>Use a table to display data arranged in rows and columns. The table sections help describe which rows contain headings, main data, and summary information.</p>
+        <dl>
+          <dt><code>table</code></dt><dd>Creates the table.</dd>
+          <dt><code>caption</code></dt><dd>Provides the table's title or description.</dd>
+          <dt><code>thead</code></dt><dd>Groups the table's header rows.</dd>
+          <dt><code>tr</code></dt><dd>Creates a table row.</dd>
+          <dt><code>th</code></dt><dd>Creates a header cell.</dd>
+          <dt><code>tbody</code></dt><dd>Groups the main data rows.</dd>
+          <dt><code>td</code></dt><dd>Creates a data cell.</dd>
+          <dt><code>tfoot</code></dt><dd>Groups summary or footer rows.</dd>
+          <dt><code>colspan</code></dt><dd>Sets how many columns a table cell spans.</dd>
+        </dl>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Exam Grades&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Last Name&lt;/th&gt;&lt;th&gt;First Name&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Davis&lt;/td&gt;&lt;td&gt;Alex&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Doe&lt;/td&gt;&lt;td&gt;Samantha&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan="2"&gt;Average Grade&lt;/td&gt;&lt;td&gt;73&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      </section>
+
+      <section id="tools">
+        <h2>3. HTML Development Tools</h2>
+        <ul>
+          <li><strong>HTML validator:</strong> checks markup for syntax and conformance problems.</li>
+          <li><strong>DOM inspector:</strong> lets you inspect and interact with a page's document structure.</li>
+          <li><strong>Browser developer tools:</strong> built-in tools for debugging, profiling, and analyzing web pages.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>Reviewer 2: Forms, tables, and HTML tools.</p>
+    </footer>
+  </body>
+</html>
