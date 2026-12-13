@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Reviewer 3: Introduction to Accessibility</title>
+  </head>
+  <body>
+    <header>
+      <h1>Introduction to Accessibility</h1>
+      <p>A study guide to accessible web content, inclusive controls, and WAI-ARIA.</p>
+      <nav aria-label="Reviewer topics">
+        <ul>
+          <li><a href="#principles">WCAG principles</a></li>
+          <li><a href="#assistive-tech">Assistive technology</a></li>
+          <li><a href="#best-practices">Markup best practices</a></li>
+          <li><a href="#aria">WAI-ARIA</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="principles">
+        <h2>1. WCAG and the POUR principles</h2>
+        <p>The Web Content Accessibility Guidelines (WCAG) help make web content accessible to people with disabilities. Their four principles are summarized as <strong>POUR</strong>:</p>
+        <ul>
+          <li><strong>Perceivable:</strong> People must be able to perceive the information and interface.</li>
+          <li><strong>Operable:</strong> People must be able to operate controls and navigate the interface.</li>
+          <li><strong>Understandable:</strong> Information and interface behavior should be clear and predictable.</li>
+          <li><strong>Robust:</strong> Content should work with a range of browsers and assistive technologies.</li>
+        </ul>
+      </section>
+
+      <section id="assistive-tech">
+        <h2>2. Assistive technology</h2>
+        <ul>
+          <li><strong>Screen readers</strong> read page content aloud or output it as braille, helping blind and visually impaired people use the web.</li>
+          <li><strong>Large-text and braille keyboards</strong> provide alternative ways to read and enter information.</li>
+          <li><strong>Screen magnifiers</strong> enlarge parts of the screen for people with low vision.</li>
+          <li><strong>Alternative pointing devices</strong>, such as joysticks, trackballs, and touchpads, support people with mobility impairments.</li>
+          <li><strong>Voice recognition</strong> lets users control a computer with spoken commands.</li>
+        </ul>
+        <h3>Accessibility auditing tools</h3>
+        <p>Automated tools can help find potential issues. Common examples include Google Lighthouse, WAVE, IBM Equal Access Accessibility Checker, and axe DevTools. Automated checks are useful, but should be combined with manual review and testing with assistive technology.</p>
+      </section>
+
+      <section id="best-practices">
+        <h2>3. Accessible HTML best practices</h2>
+        <h3>Headings and page structure</h3>
+        <p>Use headings in a logical hierarchy. A clear outline helps people, including screen reader users, understand and navigate the page's sections.</p>
+
+        <h3>Tables</h3>
+        <p>Use <code>th</code> for header cells and <code>td</code> for data cells. Add a <code>caption</code> immediately after the opening <code>table</code> tag to describe the table's purpose.</p>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Workshop schedule&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th scope="col"&gt;Time&lt;/th&gt;&lt;th scope="col"&gt;Session&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;9:00 AM&lt;/td&gt;&lt;td&gt;Welcome&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+
+        <h3>Form labels and help text</h3>
+        <p>Give every form input a programmatically associated label so users know its purpose. Use a matching <code>for</code> and <code>id</code> for an explicit association. Connect extra instructions with <code>aria-describedby</code>.</p>
+        <pre><code>&lt;label for="password"&gt;Password:&lt;/label&gt;
+&lt;input type="password" id="password" aria-describedby="password-help"&gt;
+&lt;p id="password-help"&gt;Use at least 8 characters.&lt;/p&gt;</code></pre>
+
+        <h3>Images and links</h3>
+        <p>Write useful <code>alt</code> text that conveys an image's purpose or meaningful content. Use empty alt text for decorative images. Choose descriptive link text so users can understand a link's destination or action.</p>
+
+        <h3>Audio and video</h3>
+        <p>Provide captions for spoken audio in video, transcripts for audio and video, and audio descriptions when important visual information is not conveyed by the soundtrack.</p>
+      </section>
+
+      <section id="keyboard">
+        <h2>4. Keyboard access</h2>
+        <p>The <code>tabindex</code> attribute can control whether an element is focusable and how it participates in keyboard navigation:</p>
+        <ul>
+          <li><code>tabindex="0"</code> makes an element focusable in the natural keyboard order.</li>
+          <li><code>tabindex="-1"</code> allows programmatic focus without adding the element to the normal Tab sequence.</li>
+          <li>Avoid positive <code>tabindex</code> values because they can create a confusing order that differs from the page structure.</li>
+        </ul>
+        <pre><code>&lt;p tabindex="-1"&gt;Sorry, there was an error with your submission.&lt;/p&gt;</code></pre>
+        <p>The <code>accesskey</code> attribute can assign a keyboard shortcut. Use shortcuts carefully because they can conflict with browser or assistive technology commands.</p>
+        <pre><code>&lt;button accesskey="s"&gt;Save&lt;/button&gt;
+&lt;button accesskey="c"&gt;Cancel&lt;/button&gt;
+&lt;a href="index.html" accesskey="h"&gt;Home&lt;/a&gt;</code></pre>
+      </section>
+
+      <section id="aria">
+        <h2>5. WAI-ARIA, roles, and attributes</h2>
+        <p>WAI-ARIA means Web Accessibility Initiative – Accessible Rich Internet Applications. ARIA attributes can provide assistive technologies with extra information about content and controls. Prefer native semantic HTML when it already provides the needed role and behavior.</p>
+
+        <h3>ARIA role categories</h3>
+        <ul>
+          <li><strong>Document structure roles:</strong> describe page structure and relationships.</li>
+          <li><strong>Widget roles:</strong> describe interactive controls and components.</li>
+          <li><strong>Landmark roles:</strong> identify major page areas for quick navigation.</li>
+          <li><strong>Live region roles:</strong> identify content that may change and should be announced.</li>
+          <li><strong>Window roles:</strong> describe dialogs and other window-like elements.</li>
+          <li><strong>Abstract roles:</strong> organize the ARIA role system internally; authors should not use them.</li>
+        </ul>
+
+        <h3>Accessible names and descriptions</h3>
+        <ul>
+          <li><code>aria-label</code> supplies an accessible name directly.</li>
+          <li><code>aria-labelledby</code> supplies an accessible name by referencing existing visible text by ID.</li>
+          <li><code>aria-describedby</code> references text that provides additional help or instructions.</li>
+          <li><code>aria-hidden="true"</code> hides decorative or redundant content from assistive technology. Do not apply it to content users need.</li>
+        </ul>
+        <pre><code>&lt;button aria-label="Search"&gt;
+  &lt;i aria-hidden="true"&gt;⌕&lt;/i&gt;
+&lt;/button&gt;
+
+&lt;span id="volume-label"&gt;Volume&lt;/span&gt;
+&lt;input type="range" aria-labelledby="volume-label"&gt;</code></pre>
+      </section>
+
+      <section id="quick-review">
+        <h2>Quick review</h2>
+        <ul>
+          <li>Use semantic HTML and a logical heading hierarchy.</li>
+          <li>Make forms, links, media, and tables understandable without relying only on visual appearance.</li>
+          <li>Check that all functionality is keyboard accessible.</li>
+          <li>Use ARIA to add needed accessible information, not to replace suitable native HTML.</li>
+          <li>Combine automated audits with manual accessibility checks.</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>Reviewer 3: Introduction to Accessibility</p>
+    </footer>
+  </body>
+</html>
