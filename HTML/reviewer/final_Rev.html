@@ -1,11 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="HTML and accessibility exam preparation reviewer." />
+    <title>HTML Exam Preparation Reviewer</title>
+  </head>
+  <body>
+    <header>
+      <h1>HTML Exam Preparation Reviewer</h1>
+      <p>A concise review of HTML structure, semantic elements, forms, tables, media, and accessibility.</p>
+      <nav aria-label="Reviewer topics">
+        <ul>
+          <li><a href="#html-basics">HTML basics</a></li>
+          <li><a href="#links-media">Links and media</a></li>
+          <li><a href="#semantics">Semantic HTML</a></li>
+          <li><a href="#forms">Forms</a></li>
+          <li><a href="#tables">Tables</a></li>
+          <li><a href="#accessibility">Accessibility</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <section id="html-basics">
+        <h2>1. HTML Basics</h2>
+        <p><strong>HTML</strong> (HyperText Markup Language) describes the structure and content of a web page. Elements represent page content and are commonly written with an opening tag, content, and a closing tag.</p>
+        <pre><code>&lt;h1&gt;Page heading&lt;/h1&gt;
+&lt;p&gt;A paragraph of text.&lt;/p&gt;</code></pre>
+        <p>A <code>div</code> is a generic container with no semantic meaning of its own. Use it when no more meaningful element fits. A <strong>void element</strong>, such as <code>img</code> or <code>br</code>, has no closing tag.</p>
+        <h3>Basic document structure</h3>
+        <p>The doctype declares an HTML document. The <code>html</code> element contains the document; <code>head</code> holds metadata and linked resources; <code>body</code> contains the page content.</p>
+        <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+  &lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page title&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;h1&gt;Hello, web&lt;/h1&gt;
+  &lt;/body&gt;
+&lt;/html&gt;</code></pre>
+        <h3>Attributes, identifiers, and entities</h3>
+        <p>Attributes add information or behavior to elements. An <code>id</code> uniquely identifies one element in a document; a <code>class</code> can group multiple elements for styling or scripting. HTML entities represent reserved or special characters, for example <code>&amp;amp;</code> for &amp; and <code>&amp;lt;</code> for &lt;.</p>
+        <h3>Metadata and external resources</h3>
+        <ul>
+          <li><code>meta charset="UTF-8"</code> declares character encoding so a broad range of characters can be displayed.</li>
+          <li>A meta description summarizes a page and may be used by search engines.</li>
+          <li>Open Graph metadata supplies information used when a page is shared on social platforms.</li>
+          <li><code>link</code> commonly connects an external stylesheet.</li>
+          <li><code>script</code> can contain JavaScript or reference an external JavaScript file.</li>
+        </ul>
+        <pre><code>&lt;meta name="description" content="A short page summary."&gt;
+&lt;meta property="og:title" content="Page title"&gt;
+&lt;link rel="stylesheet" href="styles.css"&gt;
+&lt;script src="app.js" defer&gt;&lt;/script&gt;</code></pre>
+      </section>
+
+      <section id="links-media">
+        <h2>2. Paths, Links, and Media</h2>
+        <h3>Paths and link behavior</h3>
+        <ul>
+          <li>An <strong>absolute URL</strong> includes the full address, such as <code>https://example.com/images/cat.jpg</code>.</li>
+          <li>A <strong>relative path</strong> locates a resource from the current file. <code>./</code> means the current directory, <code>../</code> means the parent directory, and a leading <code>/</code> points from the site root.</li>
+          <li>The <code>target</code> attribute controls the browsing context. Common values include <code>_self</code> (current context), <code>_blank</code> (new context), and <code>_parent</code> (parent context).</li>
+          <li>An internal link such as <code>href="#about"</code> points to an element with <code>id="about"</code>.</li>
+          <li>Links have interaction states such as hover, focus, active, and visited. Make sure they remain clear and usable.</li>
+        </ul>
+        <pre><code>&lt;a href="#about"&gt;About this page&lt;/a&gt;
+&lt;section id="about"&gt;
+  &lt;h2&gt;About&lt;/h2&gt;
+&lt;/section&gt;</code></pre>
+        <h3>Images and other media</h3>
+        <p>Replaced elements, such as <code>img</code> and <code>iframe</code>, embed external or independent content in the page. Choose an image format and dimensions appropriate to the content, optimize media file sizes for performance, and make sure you have permission to use each asset. SVG is a vector format that scales cleanly to different sizes.</p>
+        <pre><code>&lt;img src="images/cat.jpg" alt="A tabby cat resting in a sunny window."&gt;
+&lt;iframe src="https://example.com/video" title="Video about web design"&gt;&lt;/iframe&gt;
+&lt;audio controls&gt;
+  &lt;source src="audio/song.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+&lt;video controls&gt;
+  &lt;source src="video/lesson.mp4" type="video/mp4"&gt;
+&lt;/video&gt;</code></pre>
+      </section>
+
+      <section id="semantics">
+        <h2>3. Semantic HTML</h2>
+        <p>Semantic elements communicate the role and meaning of content. Prefer them over elements that describe appearance alone. The old <code>center</code>, <code>big</code>, and <code>font</code> elements are deprecated; use CSS for presentation.</p>
+        <h3>Page structure and heading hierarchy</h3>
+        <ul>
+          <li><code>header</code>: introductory content for a page or section.</li>
+          <li><code>nav</code>: a section of navigation links.</li>
+          <li><code>main</code>: the main content of the page.</li>
+          <li><code>section</code>: a thematic group of related content, commonly with a heading.</li>
+          <li><code>article</code>: self-contained content that can stand on its own, such as a post.</li>
+          <li><code>aside</code>: related or supplementary content, often presented as a sidebar.</li>
+          <li><code>footer</code>: footer content for a page or section.</li>
+        </ul>
+        <p>Use headings from <code>h1</code> through <code>h6</code> to reflect the outline of the content: <code>h1</code> is the highest level and <code>h6</code> the lowest. Keep levels in logical order and avoid choosing a heading based only on its default visual size.</p>
+        <h3>Text meaning elements</h3>
+        <dl>
+          <dt><code>em</code></dt><dd>Marks stress emphasis.</dd>
+          <dt><code>i</code></dt><dd>Marks an alternate voice or mood, an idiom, a technical term, or a thought. It does not indicate importance.</dd>
+          <dt><code>strong</code></dt><dd>Marks content with strong importance.</dd>
+          <dt><code>b</code></dt><dd>Draws attention to text without implying added importance.</dd>
+          <dt><code>dl</code>, <code>dt</code>, <code>dd</code></dt><dd>Represent a description list, a term, and its description.</dd>
+          <dt><code>blockquote</code>, <code>q</code></dt><dd>Represent a longer quotation and a short inline quotation.</dd>
+          <dt><code>cite</code></dt><dd>Marks the title of a referenced creative work.</dd>
+          <dt><code>abbr</code></dt><dd>Marks an abbreviation; a <code>title</code> can provide its expansion.</dd>
+          <dt><code>address</code></dt><dd>Represents contact information for a person or organization.</dd>
+          <dt><code>time</code></dt><dd>Represents a date or time; <code>datetime</code> can provide a machine-readable value.</dd>
+          <dt><code>sup</code>, <code>sub</code></dt><dd>Represent superscript and subscript text.</dd>
+          <dt><code>code</code></dt><dd>Represents a fragment of computer code; <code>pre</code> preserves whitespace and line breaks.</dd>
+          <dt><code>u</code></dt><dd>Marks text with a non-textual annotation, such as a spelling annotation.</dd>
+          <dt><code>ruby</code></dt><dd>Groups ruby text annotations, often used for pronunciation or translation.</dd>
+          <dt><code>s</code></dt><dd>Marks content that is no longer accurate or relevant.</dd>
+        </dl>
+      </section>
+
+      <section id="forms">
+        <h2>4. HTML Forms</h2>
+        <p>A <code>form</code> collects user input. The <code>action</code> attribute specifies where submitted data goes, and <code>method</code> specifies how it is sent. Common methods are <code>GET</code> and <code>POST</code>.</p>
+        <pre><code>&lt;form action="/submit" method="POST"&gt;
+  &lt;!-- controls go here --&gt;
+&lt;/form&gt;</code></pre>
+        <h3>Inputs and common attributes</h3>
+        <p>Common input types include <code>text</code>, <code>email</code>, <code>password</code>, <code>radio</code>, <code>checkbox</code>, <code>number</code>, and <code>date</code>.</p>
+        <dl>
+          <dt><code>type</code></dt><dd>Chooses the kind of input control.</dd>
+          <dt><code>name</code></dt><dd>Identifies the submitted field. Radio controls with the same name form a single-choice group.</dd>
+          <dt><code>value</code></dt><dd>Sets a control's submitted value; for an input button, it can set the displayed text.</dd>
+          <dt><code>placeholder</code></dt><dd>Shows a hint in an input before a value is entered.</dd>
+          <dt><code>size</code></dt><dd>Sets the approximate number of visible characters in a text field.</dd>
+          <dt><code>min</code> and <code>max</code></dt><dd>Set lower and upper limits, commonly for numeric inputs.</dd>
+          <dt><code>minlength</code> and <code>maxlength</code></dt><dd>Set lower and upper character limits.</dd>
+          <dt><code>required</code></dt><dd>Requires a value before the form can be submitted.</dd>
+          <dt><code>disabled</code></dt><dd>Makes a control unavailable for interaction and excludes its value from submission.</dd>
+          <dt><code>readonly</code></dt><dd>Prevents a control's value from being edited while keeping it available for submission.</dd>
+        </dl>
+        <h3>Labels, groups, and buttons</h3>
+        <p>Associate each form control with a <code>label</code>. For an explicit association, the label's <code>for</code> must match the control's <code>id</code>. For an implicit association, nest the control inside its label.</p>
+        <pre><code>&lt;label for="email"&gt;Email address:&lt;/label&gt;
+&lt;input type="email" id="email" name="email" required&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Choose one option&lt;/legend&gt;
+  &lt;input type="radio" id="yes" name="answer" value="yes"&gt;
+  &lt;label for="yes"&gt;Yes&lt;/label&gt;
+  &lt;input type="radio" id="no" name="answer" value="no"&gt;
+  &lt;label for="no"&gt;No&lt;/label&gt;
+&lt;/fieldset&gt;</code></pre>
+        <p><code>fieldset</code> groups related controls, and <code>legend</code> captions the group. Radio buttons allow one choice from a group; checkboxes allow multiple selections. A <code>button</code> can use <code>type="button"</code>, <code>type="submit"</code>, or <code>type="reset"</code>. The focused state is when a control is selected and ready for keyboard interaction.</p>
+      </section>
+
+      <section id="tables">
+        <h2>5. HTML Tables</h2>
+        <p>Tables present data arranged in rows and columns. Use table elements according to their role:</p>
+        <ul>
+          <li><code>table</code> creates the table; <code>caption</code> gives it a title or purpose.</li>
+          <li><code>thead</code> groups header rows; <code>tbody</code> groups the main data rows; <code>tfoot</code> groups summary rows.</li>
+          <li><code>tr</code> creates a row, <code>th</code> a header cell, and <code>td</code> a data cell.</li>
+          <li><code>colspan</code> makes a cell span multiple columns.</li>
+        </ul>
+        <pre><code>&lt;table&gt;
+  &lt;caption&gt;Exam Grades&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;&lt;th&gt;Last Name&lt;/th&gt;&lt;th&gt;First Name&lt;/th&gt;&lt;th&gt;Grade&lt;/th&gt;&lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;Davis&lt;/td&gt;&lt;td&gt;Alex&lt;/td&gt;&lt;td&gt;54&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;Doe&lt;/td&gt;&lt;td&gt;Samantha&lt;/td&gt;&lt;td&gt;92&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+  &lt;tfoot&gt;
+    &lt;tr&gt;&lt;td colspan="2"&gt;Average Grade&lt;/td&gt;&lt;td&gt;73&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tfoot&gt;
+&lt;/table&gt;</code></pre>
+      </section>
+
+      <section id="tools">
+        <h2>6. HTML and Accessibility Tools</h2>
+        <ul>
+          <li><strong>HTML validator:</strong> checks markup for syntax and conformance issues.</li>
+          <li><strong>DOM inspector:</strong> lets you inspect and modify a page's document structure.</li>
+          <li><strong>Browser developer tools:</strong> help debug, profile, and analyze web pages.</li>
+          <li><strong>Accessibility audit tools:</strong> examples include Google Lighthouse, WAVE, IBM Equal Access Accessibility Checker, and axe DevTools. Combine automated checks with manual review.</li>
+        </ul>
+      </section>
+
+      <section id="accessibility">
+        <h2>7. Introduction to Accessibility</h2>
+        <h3>WCAG and POUR</h3>
+        <p>The Web Content Accessibility Guidelines (WCAG) help make web content accessible to people with disabilities. Their four principles are known as <strong>POUR</strong>:</p>
+        <ul>
+          <li><strong>Perceivable:</strong> Information can be perceived by users.</li>
+          <li><strong>Operable:</strong> Interface controls and navigation can be operated.</li>
+          <li><strong>Understandable:</strong> Information and behavior are clear.</li>
+          <li><strong>Robust:</strong> Content works with a range of browsers and assistive technologies.</li>
+        </ul>
+        <h3>Assistive technology</h3>
+        <ul>
+          <li><strong>Screen readers</strong> read content aloud or output it as braille.</li>
+          <li><strong>Screen magnifiers</strong> enlarge on-screen content for people with low vision.</li>
+          <li><strong>Large-text or braille keyboards</strong> provide alternate ways to read and enter information.</li>
+          <li><strong>Alternative pointing devices</strong>, such as joysticks and trackballs, support users with mobility impairments.</li>
+          <li><strong>Voice recognition</strong> lets users control a computer using speech.</li>
+        </ul>
+        <h3>Accessibility practices</h3>
+        <ul>
+          <li>Keep headings in a logical hierarchy.</li>
+          <li>Use table headers and captions to convey table structure and purpose.</li>
+          <li>Associate labels with form inputs.</li>
+          <li>Write meaningful image alternative text and descriptive link text.</li>
+          <li>Provide captions and transcripts for audio and video; add audio descriptions when important visual information needs to be conveyed.</li>
+        </ul>
+        <h3>Keyboard access</h3>
+        <p><code>tabindex="0"</code> allows an element to participate in the natural keyboard order. <code>tabindex="-1"</code> permits programmatic focus without adding it to the normal Tab sequence. Avoid positive <code>tabindex</code> values because they can disrupt the natural order.</p>
+        <pre><code>&lt;p tabindex="-1"&gt;There was an error with your submission.&lt;/p&gt;
+&lt;button accesskey="s"&gt;Save&lt;/button&gt;</code></pre>
+        <p><code>accesskey</code> can assign a keyboard shortcut, but choose shortcuts carefully because they may conflict with browser or assistive technology commands.</p>
+      </section>
+
+      <section id="aria">
+        <h2>8. WAI-ARIA, Roles, and Attributes</h2>
+        <p>WAI-ARIA stands for Web Accessibility Initiative – Accessible Rich Internet Applications. ARIA provides extra programmatic information to assistive technologies about the purpose and structure of content. Prefer native HTML elements when they already provide the required semantics and behavior.</p>
+        <h3>ARIA role categories</h3>
+        <ul>
+          <li><strong>Document structure:</strong> describes the organization and relationships of page content.</li>
+          <li><strong>Widget:</strong> describes interactive controls.</li>
+          <li><strong>Landmark:</strong> identifies major page areas for navigation.</li>
+          <li><strong>Live region:</strong> identifies content that changes and may need to be announced.</li>
+          <li><strong>Window:</strong> describes dialogs and other window-like interfaces.</li>
+          <li><strong>Abstract:</strong> supports the ARIA role system internally and is not for direct author use.</li>
+        </ul>
+        <h3>Accessible names and descriptions</h3>
+        <ul>
+          <li><code>aria-label</code> defines an accessible name directly in an attribute.</li>
+          <li><code>aria-labelledby</code> defines an accessible name by referencing existing page text by ID.</li>
+          <li><code>aria-describedby</code> references extra instructions, help, or error text.</li>
+          <li><code>aria-hidden="true"</code> removes decorative or redundant content from the accessibility tree. Do not hide meaningful content users need.</li>
+          <li><code>role</code> communicates the purpose or type of an element when needed.</li>
+        </ul>
+        <pre><code>&lt;button aria-label="Search"&gt;
+  &lt;span aria-hidden="true"&gt;⌕&lt;/span&gt;
+&lt;/button&gt;
+
+&lt;label for="password"&gt;Password:&lt;/label&gt;
+&lt;input type="password" id="password" aria-describedby="password-help"&gt;
+&lt;p id="password-help"&gt;Use at least 8 characters.&lt;/p&gt;</code></pre>
+      </section>
+
+      <section id="final-checklist">
+        <h2>Final Review Checklist</h2>
+        <ul>
+          <li>Is the document structure valid and is UTF-8 declared?</li>
+          <li>Do elements express content meaning, and do headings follow a logical order?</li>
+          <li>Are links, media, images, forms, and tables usable and understandable?</li>
+          <li>Can interactive content be reached and operated with a keyboard?</li>
+          <li>Is ARIA used only when native HTML does not already provide what is needed?</li>
+          <li>Have you used a validator and combined automated checks with manual accessibility review?</li>
+        </ul>
+      </section>
+    </main>
+    <footer>
+      <p>HTML Exam Preparation Reviewer</p>
+    </footer>
+  </body>
 </html>
